@@ -1,9 +1,9 @@
 # How to Push to GitHub
 
 ## Your Repository
-**Name:** Hedge  
-**Owner:** m246226-maker  
-**URL:** https://github.com/m246226-maker/Hedge
+**Name:** He  
+**Owner:** matteolucato00-jpg  
+**URL:** https://github.com/matteolucato00-jpg/He
 
 ## Files Ready to Push
 All presentation files are staged and ready in the local repository:
@@ -32,13 +32,13 @@ All presentation files are staged and ready in the local repository:
 cd /projects/sandbox/Hedge
 
 # Set up authentication
-git remote set-url origin https://YOUR_TOKEN@github.com/m246226-maker/Hedge.git
+git remote set-url origin https://YOUR_TOKEN@github.com/matteolucato00-jpg/He.git
 
 # Push to GitHub
 git push origin main
 
 # Reset for security
-git remote set-url origin https://github.com/m246226-maker/Hedge.git
+git remote set-url origin https://github.com/matteolucato00-jpg/He.git
 ```
 
 ### Option 3: Using GitHub CLI
@@ -71,8 +71,8 @@ ls -la *.pptx  # Should show both PowerPoint files
 ```
 
 ## After Pushing
-- Your presentation will be at: `https://github.com/m246226-maker/Hedge/blob/main/Strategic_Hedging_Arabica_Coffee_Producer_Hedgepoint.pptx`
-- The README will be at: `https://github.com/m246226-maker/Hedge`
+- Your presentation will be at: `https://github.com/matteolucato00-jpg/He/blob/main/Strategic_Hedging_Arabica_Coffee_Producer_Hedgepoint.pptx`
+- The README will be at: `https://github.com/matteolucato00-jpg/He`
 - All charts and scripts will be available in the repository
 
 ---

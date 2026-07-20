@@ -4,7 +4,7 @@
 
 set -e  # Exit on error
 
-echo "🚀 Pushing Hedgepoint Business Case to GitHub repository: m246226-maker/Hedge"
+echo "🚀 Pushing Hedgepoint Business Case to GitHub repository: matteolucato00-jpg/He"
 
 # Check if token is provided
 if [ $# -eq 0 ]; then
@@ -22,7 +22,7 @@ GITHUB_TOKEN="$1"
 
 # Set up remote with token authentication
 echo "🔐 Setting up authenticated remote..."
-git remote set-url origin "https://${GITHUB_TOKEN}@github.com/m246226-maker/Hedge.git"
+git remote set-url origin "https://${GITHUB_TOKEN}@github.com/matteolucato00-jpg/He.git"
 
 # Push to main branch
 echo "📤 Pushing to main branch..."
@@ -30,12 +30,12 @@ git push origin main
 
 echo ""
 echo "✅ Successfully pushed to GitHub!"
-echo "📁 Repository: https://github.com/m246226-maker/Hedge"
-echo "📊 Presentation: https://github.com/m246226-maker/Hedge/blob/main/Strategic_Hedging_Arabica_Coffee_Producer_Hedgepoint.pptx"
-echo "📚 README: https://github.com/m246226-maker/Hedge/blob/main/README.md"
+echo "📁 Repository: https://github.com/matteolucato00-jpg/He"
+echo "📊 Presentation: https://github.com/matteolucato00-jpg/He/blob/main/Strategic_Hedging_Arabica_Coffee_Producer_Hedgepoint.pptx"
+echo "📚 README: https://github.com/matteolucato00-jpg/He/blob/main/README.md"
 
 # Reset remote to original (for security)
 echo ""
 echo "🔒 Resetting remote URL for security..."
-git remote set-url origin "https://github.com/m246226-maker/Hedge.git"
+git remote set-url origin "https://github.com/matteolucato00-jpg/He.git"
 echo "✅ Done! Your token is no longer stored in the git config."
