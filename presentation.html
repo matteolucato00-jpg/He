@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hedgepoint Business Case — Arabica Coffee Hedge</title>
+<style>
+:root{
+  --orange:#E8791A; --orange-d:#B85F14; --orange-l:#FBEBDA; --orange-g:#F3A24B;
+  --ink:#16181D; --slate:#3A3F4B; --muted:#8A909C; --line:#E4E7EC;
+  --bg:#F5F6F8; --white:#FFFFFF; --green:#1FA971; --red:#E05343; --blue:#3D7FCC;
+  --card:#FFFFFF; --soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+html,body{background:var(--bg);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:32px 0;}
+.slide{position:relative;width:1280px;height:720px;background:var(--white);overflow:hidden;
+  box-shadow:0 18px 50px rgba(20,24,34,.16);border-radius:14px;}
+.pad{position:absolute;inset:0;padding:56px 64px 52px;}
+/* top bar */
+.tbar{position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--orange),var(--orange-g));}
+/* header */
+.klabel{font-size:13px;font-weight:800;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;}
+.ktitle{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-top:6px;color:var(--ink);}
+.kdiv{width:64px;height:4px;background:var(--orange);border-radius:3px;margin-top:14px;}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;
+  font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;}
+.logo{font-weight:800;letter-spacing:.5px;}
+.logo .ar{color:var(--orange);}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<style>
+/* ---- layout utilities ---- */
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 2px 8px rgba(20,24,34,.04);}
+.card.plain{background:var(--white);}
+.card h4{font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.card.red h4{color:var(--red);} .card.green h4{color:var(--green);} .card.slate h4{color:var(--slate);}
+.card ul{list-style:none;} .card li{font-size:16px;line-height:1.55;color:var(--slate);padding-left:20px;position:relative;margin:7px 0;}
+.card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--orange);}
+.card.red li::before{background:var(--red);} .card.green li::before{background:var(--green);}
+.card p{font-size:16px;line-height:1.6;color:var(--slate);margin:6px 0;}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;
+  padding:5px 12px;border-radius:999px;text-transform:uppercase;}
+/* callout */
+.callout{background:linear-gradient(135deg,#1B1E25,#2A2F3A);color:#fff;border-radius:14px;padding:20px 26px;
+  position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(20,24,34,.18);}
+.callout::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange);}
+.callout .ct{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--orange-g);text-transform:uppercase;margin-bottom:6px;}
+.callout p{font-size:17px;line-height:1.5;color:#EDEFF3;margin:2px 0;}
+.callout.big p{font-size:19px;}
+/* kpi */
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;position:relative;overflow:hidden;}
+.kpi::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;background:var(--orange);border-radius:3px;}
+.kpi .num{font-size:52px;font-weight:800;color:var(--orange);letter-spacing:-1px;line-height:1;}
+.kpi .cap{font-size:13px;font-weight:700;color:var(--slate);margin-top:8px;line-height:1.3;}
+/* pills row */
+.chips{display:flex;gap:12px;} .chip{flex:1;background:var(--orange);color:#fff;text-align:center;
+  font-weight:800;font-size:15px;padding:12px;border-radius:12px 12px 0 0;letter-spacing:.5px;}
+.chipbody{flex:1;background:var(--soft);border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;
+  padding:14px;text-align:center;font-size:13.5px;color:var(--slate);line-height:1.4;}
+.arrow{color:var(--orange);font-size:26px;font-weight:800;align-self:center;}
+</style>
+
+<style>
+/* tables */
+table.tb{width:100%;border-collapse:collapse;font-size:15px;overflow:hidden;border-radius:12px;}
+table.tb th{background:#16181D;color:#fff;text-align:left;padding:12px 16px;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;}
+table.tb td{padding:11px 16px;color:var(--slate);border-bottom:1px solid var(--line);}
+table.tb tr:nth-child(even) td{background:var(--soft);}
+table.tb tr.win td{background:var(--orange);color:#fff;font-weight:700;border:none;}
+table.tb .x{color:var(--red);font-weight:800;}
+/* two-leg cards */
+.leg{background:var(--white);border:1.5px solid var(--orange);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(232,121,26,.10);}
+.leg .lh{background:linear-gradient(90deg,var(--orange),var(--orange-g));color:#fff;font-weight:800;text-align:center;padding:12px;letter-spacing:.5px;}
+.leg .lb{padding:18px 22px;} .leg .prod{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:12px;}
+.leg li{font-size:15px;color:var(--slate);line-height:1.5;margin:6px 0;padding-left:18px;position:relative;list-style:none;}
+.leg li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--orange);}
+.leg .purpose{margin-top:14px;background:var(--orange-l);color:var(--orange-d);font-weight:800;font-size:13.5px;
+  padding:10px 14px;border-radius:10px;text-align:center;}
+/* scenario mini */
+.scn{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--white);box-shadow:0 3px 10px rgba(20,24,34,.05);}
+.scn .sh{color:#fff;font-weight:800;text-align:center;padding:9px;font-size:14px;}
+.scn .sb{padding:12px 16px;} .scn .path{font-size:13.5px;color:var(--muted);margin-bottom:8px;}
+.scn .avg{font-size:24px;font-weight:800;color:var(--orange);} .scn .dl{font-size:13px;font-weight:700;margin-top:2px;}
+/* cover / closing */
+.cover{background:radial-gradient(1200px 500px at 15% 20%,#F09A3E 0%,var(--orange) 42%,var(--orange-d) 100%);}
+.cover .logo,.close .logo{color:#fff;font-size:20px;}
+.cover .htitle{font-size:60px;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-1px;}
+.cover .sub{font-size:22px;color:#FFF4E9;margin-top:18px;font-weight:500;}
+.cover .bar{width:90px;height:6px;background:#16181D;border-radius:4px;margin-bottom:26px;}
+.cover .meta{position:absolute;left:64px;bottom:60px;color:#FFF4E9;}
+.cover .meta b{display:block;font-size:14px;letter-spacing:1px;margin-bottom:6px;color:#fff;}
+.close{background:radial-gradient(1200px 500px at 80% 20%,#F09A3E 0%,var(--orange) 45%,var(--orange-d) 100%);}
+.close .panel{background:#fff;border-radius:18px;padding:30px 36px;box-shadow:0 16px 40px rgba(0,0,0,.18);}
+.close h3{color:var(--orange);font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin:14px 0 6px;}
+.close h3:first-child{margin-top:0;} .close p,.close li{font-size:16px;color:var(--slate);line-height:1.55;list-style:none;}
+.close .quote{color:#fff;font-style:italic;font-weight:700;font-size:22px;text-align:center;margin-top:22px;line-height:1.4;}
+.axis{stroke:var(--muted);stroke-width:1.4;} .grid-l{stroke:var(--line);stroke-width:1;}
+.lbl{font-size:12px;fill:var(--muted);} .lblb{font-size:13px;fill:var(--slate);font-weight:700;}
+@media print{ body,html{background:#fff;} .deck{gap:0;padding:0;} .slide{box-shadow:none;border-radius:0;page-break-after:always;}
+  @page{size:1280px 720px;margin:0;} }
+</style>
+
+
+<!-- SLIDE 1 COVER -->
+<section class="slide cover">
+  <div class="pad">
+    <div class="logo">Hedgepoint <span style="opacity:.9">GLOBAL MARKETS</span></div>
+    <div style="position:absolute;left:64px;top:250px;max-width:820px;">
+      <div class="bar"></div>
+      <div class="htitle">Strategic Hedging for an<br>Arabica Coffee Producer</div>
+      <div class="sub">Protecting the Floor, Preserving the Climate-Driven Upside</div>
+    </div>
+    <div class="meta">
+      <b>BUSINESS CASE — SALES &amp; TRADING INTERNSHIP 2026</b>
+      Candidate: [Your Name] &nbsp;·&nbsp; [Date]<br>
+      <span style="opacity:.8;font-size:13px;">Confidential — For Discussion Purposes Only</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2 EXEC SUMMARY -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Executive Summary</div>
+    <div class="ktitle">The 60-Second Thesis</div><div class="kdiv"></div>
+    <div class="grid g3" style="margin-top:26px;">
+      <div class="card"><h4>Client</h4><ul><li>Arabica coffee producer</li><li>50,000 bags</li><li>Aug/26 – Mar/27</li><li>No margin-call tolerance</li></ul></div>
+      <div class="card red"><h4>Market Shape</h4><ul><li>Bearish base case</li><li>Brazil record crop</li><li>+ Bullish tail risk</li><li>El Niño, Q3 2026</li></ul></div>
+      <div class="card" style="background:var(--orange-l);border-color:var(--orange-g);"><h4>Recommendation</h4><ul><li><b>Blended Hedge</b></li><li>50% Put Option</li><li>+ 50% Sell Accumulator</li><li>with Floor</li></ul></div>
+    </div>
+    <div class="callout big" style="margin-top:22px;">
+      <div class="ct">Impact</div>
+      <p>✓ Floor guaranteed on 100% of hedged volume &nbsp; ✓ 70–80% of the climate rally captured via the Accumulator &nbsp; ✓ Zero margin-call exposure</p>
+    </div>
+    <div style="text-align:center;margin-top:20px;font-size:26px;font-weight:800;color:var(--orange);letter-spacing:.5px;">“PROTECT THE FLOOR. RIDE THE TAIL.”</div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 2 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 3 CLIENT -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Client Profile</div>
+    <div class="ktitle">Who We Are Serving</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:26px;">
+      <div class="kpi" style="display:flex;flex-direction:column;justify-content:center;height:250px;">
+        <div class="num">50,000</div><div class="cap">BAGS AT RISK<br>(~3,000 metric tons)</div>
+      </div>
+      <table class="tb">
+        <tr><th style="width:32%">Dimension</th><th>Reality</th></tr>
+        <tr><td><b>Business</b></td><td>Arabica coffee producer, Cerrado Mineiro</td></tr>
+        <tr><td><b>Volume</b></td><td>50,000 bags (~3,000 metric tons)</td></tr>
+        <tr><td><b>Horizon</b></td><td>Aug/26 – Mar/27 (~7 months)</td></tr>
+        <tr><td><b>Financial</b></td><td>Pre-financing OK; <b>no margin-call room</b></td></tr>
+        <tr><td><b>Sophistication</b></td><td>Basic options literacy</td></tr>
+        <tr><td><b>Objective</b></td><td>Protect from a fall; keep climate upside</td></tr>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:24px;">
+      <div class="ct">Key Insight</div>
+      <p>His constraint is <b>not sophistication — it is cash flow.</b> Any product requiring margin calls fails the first filter.</p>
+    </div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 3 / 15</span></div>
+  </div>
+</section>
+
+<!-- SLIDE 4 DIAGNOSIS -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Diagnosis</div>
+    <div class="ktitle">What the Client Is Really Asking</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:1fr 60px 1.2fr;gap:16px;align-items:center;margin-top:28px;">
+      <div class="card plain"><h4 class="slate" style="color:var(--muted)">On the Surface</h4>
+        <p style="font-size:20px;font-weight:700;color:var(--ink)">“How do I hedge my coffee?”</p>
+        <p style="color:var(--muted)">Standard opening — simple question, complex need.</p></div>
+      <div class="arrow" style="text-align:center;">»</div>
+      <div class="card"><h4>What He's Really Saying</h4>
+        <ul><li>“My margin is shrinking.”</li><li>“I don't want to miss the climate rally.”</li><li>“I can't afford a margin call.”</li></ul></div>
+    </div>
+    <div class="callout big" style="margin-top:26px;">
+      <div class="ct">Translation for the Desk</div>
+      <p>He needs <b>insurance</b>, not a <b>forward sale</b>. Same price outcome — completely different product.</p>
+      <p style="color:var(--orange-g);margin-top:6px;">This is a Sales conversation, not a Trading conversation.</p>
+    </div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 4 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 5 MARKET -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Market Landscape</div>
+    <div class="ktitle">Arabica Coffee — Q3 2026</div><div class="kdiv"></div>
+    <div class="grid g2" style="margin-top:22px;">
+      <div class="card red"><h4>Bearish Base · 60%</h4><ul>
+        <li>Brazil 26/27 record crop</li><li>Rebuilding global stocks</li>
+        <li>Producer selling pressure (harvest)</li><li>Strong USD (DXY firm)</li></ul></div>
+      <div class="card green"><h4>Bullish Tail · 40%</h4><ul>
+        <li>El Niño intensification (97% NOAA)</li><li>Vietnam Robusta at risk</li>
+        <li>Colombia mild Arabica threatened</li><li>Cross-elasticity price support</li></ul></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:20px;align-items:center;">
+      <div class="card plain">
+        <h4 style="color:var(--slate)">6-Month Probability Distribution</h4>
+        <svg viewBox="0 0 520 150" width="100%" height="150">
+          <g font-family="Arial">
+          <text x="0" y="28" class="lblb">Lateral / mild fall</text>
+          <rect x="150" y="14" width="240" height="20" rx="5" fill="#8A909C"/><text x="398" y="29" class="lblb">50%</text>
+          <text x="0" y="70" class="lblb">Sharp fall</text>
+          <rect x="150" y="56" width="144" height="20" rx="5" fill="#E05343"/><text x="302" y="71" class="lblb">30%</text>
+          <text x="0" y="112" class="lblb">Rally (El Niño)</text>
+          <rect x="150" y="98" width="96" height="20" rx="5" fill="#1FA971"/><text x="254" y="113" class="lblb">20%</text>
+          </g>
+        </svg>
+      </div>
+      <div class="callout"><div class="ct">Fundamental Read</div>
+        <p>Base case bearish, tail case bullish. This asymmetric shape is exactly what an <b>option-based hedge</b> is built for — not futures.</p></div>
+    </div>
+    <div class="foot"><span style="color:var(--muted)">Source: Hedgepoint Market Intelligence Q2/Q3 2026; NOAA; IRI.</span><span>Business Case &nbsp;·&nbsp; 5 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 6 BEARISH -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Bearish Fundamentals</div>
+    <div class="ktitle">Why the Base Case Points Down</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:24px;">
+      <div class="card red"><h4>Factors</h4><ul>
+        <li>▼ Brazil 26/27 crop — Record</li><li>▼ Global stocks — Rebuilding</li>
+        <li>▼ Producer selling — High Q3/Q4</li><li>▼ USD Index (DXY) — Firm</li>
+        <li>▲ Harvest delay (rain) — ST vol</li></ul></div>
+      <div class="card plain">
+        <h4 style="color:var(--slate)">KC Arabica — Price (¢/lb, illustrative)</h4>
+        <svg viewBox="0 0 560 260" width="100%" height="260" font-family="Arial">
+          <!-- gridlines -->
+          <g class="grid-l"><line x1="50" y1="30" x2="540" y2="30"/><line x1="50" y1="90" x2="540" y2="90"/><line x1="50" y1="150" x2="540" y2="150"/><line x1="50" y1="210" x2="540" y2="210"/></g>
+          <!-- y labels -->
+          <g class="lbl"><text x="18" y="34">260</text><text x="18" y="94">225</text><text x="18" y="154">190</text><text x="18" y="214">155</text></g>
+          <!-- support zone -->
+          <rect x="50" y="196" width="490" height="20" fill="#1FA971" opacity="0.15"/>
+          <text x="360" y="192" font-size="12" fill="#1FA971" font-weight="700">Support zone</text>
+          <!-- axes -->
+          <line class="axis" x1="50" y1="30" x2="50" y2="210"/><line class="axis" x1="50" y1="210" x2="540" y2="210"/>
+          <!-- MA dashed -->
+          <polyline fill="none" stroke="#8A909C" stroke-width="2" stroke-dasharray="6 5" points="50,28 94,33 138,38 182,46 226,56 270,66 314,76 358,88 402,98 446,112 490,126 540,140"/>
+          <!-- price line -->
+          <polyline fill="none" stroke="#E8791A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="50,42 94,50 138,60 182,68 226,82 270,96 314,112 358,124 402,138 446,158 490,178 540,192"/>
+          <circle cx="540" cy="192" r="6" fill="#E8791A" stroke="#fff" stroke-width="2"/>
+          <!-- legend -->
+          <g font-size="12" fill="#3A3F4B"><rect x="70" y="234" width="16" height="6" rx="2" fill="#E8791A"/><text x="92" y="240">Price</text>
+          <rect x="170" y="234" width="16" height="6" rx="2" fill="#8A909C"/><text x="192" y="240">200-day MA</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:20px;"><div class="ct">Cost of Inaction</div>
+      <p>Without a hedge, average realized price is projected <b>below</b> current forward levels through the delivery window (Aug/26 – Mar/27).</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 6 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 7 EL NINO -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Bullish Tail</div>
+    <div class="ktitle">El Niño — The Structural Wildcard</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-top:22px;">
+      <div>
+        <div class="grid g2" style="gap:16px;"><div class="kpi"><div class="num">97%</div><div class="cap">NOAA probability</div></div>
+        <div class="kpi"><div class="num">98%</div><div class="cap">IRI probability</div></div></div>
+        <div class="card plain" style="margin-top:16px;"><h4 style="color:var(--slate)">Prob. of Strong El Niño by Month (%)</h4>
+          <svg viewBox="0 0 460 170" width="100%" height="170" font-family="Arial">
+            <line class="axis" x1="30" y1="140" x2="450" y2="140"/>
+            <g>
+            <!-- bars: J A S O N D J F M -->
+            <rect x="34"  y="98"  width="34" height="42"  rx="4" fill="#B85F14"/>
+            <rect x="80"  y="87"  width="34" height="53"  rx="4" fill="#B85F14"/>
+            <rect x="126" y="74"  width="34" height="66"  rx="4" fill="#B85F14"/>
+            <rect x="172" y="63"  width="34" height="77"  rx="4" fill="#B85F14"/>
+            <rect x="218" y="53"  width="34" height="87"  rx="4" fill="#B85F14"/>
+            <rect x="264" y="45"  width="34" height="95"  rx="4" fill="#E8791A"/>
+            <rect x="310" y="40"  width="34" height="100" rx="4" fill="#E8791A"/>
+            <rect x="356" y="34"  width="34" height="106" rx="4" fill="#E8791A"/>
+            <rect x="402" y="31"  width="34" height="109" rx="4" fill="#E8791A"/>
+            </g>
+            <g class="lbl" text-anchor="middle"><text x="51" y="156">J</text><text x="97" y="156">A</text><text x="143" y="156">S</text><text x="189" y="156">O</text><text x="235" y="156">N</text><text x="281" y="156">D</text><text x="327" y="156">J</text><text x="373" y="156">F</text><text x="419" y="156">M</text></g>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h4>Effects on Coffee</h4><ul>
+          <li>Rains during Brazilian harvest; drier climate in Asia &amp; Central America</li>
+          <li>Historical: strong El Niño → 20–40% Arabica rally in 3–6 months</li>
+          <li>2nd-order: Vietnam Robusta shortfall → substitution demand for Arabica</li></ul></div>
+        <div class="callout" style="margin-top:16px;"><div class="ct">The Convexity Point</div>
+          <p>This is the single most valuable optionality in the client's portfolio. <b>We must not cap it.</b></p></div>
+      </div>
+    </div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 7 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 8 TECHNICAL -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Technical Analysis</div>
+    <div class="ktitle">Where Price Is Now</div><div class="kdiv"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <div style="flex:1;"><div class="chip">REGIME</div><div class="chipbody">Downtrend decelerating</div></div>
+      <div style="flex:1;"><div class="chip">STRUCTURE</div><div class="chipbody">Lower highs losing conviction</div></div>
+      <div style="flex:1;"><div class="chip">ZONES</div><div class="chipbody">Multi-year support tested</div></div>
+      <div style="flex:1;"><div class="chip">TRIGGERS</div><div class="chipbody">Awaiting confirmation</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:20px;">
+      <div class="card plain"><h4 style="color:var(--slate)">KC Arabica — Structure (illustrative)</h4>
+        <svg viewBox="0 0 560 230" width="100%" height="230" font-family="Arial">
+          <g class="grid-l"><line x1="40" y1="30" x2="550" y2="30"/><line x1="40" y1="90" x2="550" y2="90"/><line x1="40" y1="150" x2="550" y2="150"/></g>
+          <rect x="40" y="168" width="510" height="22" fill="#1FA971" opacity="0.15"/>
+          <text x="360" y="164" font-size="12" fill="#1FA971" font-weight="700">Support zone (2024–25)</text>
+          <line class="axis" x1="40" y1="30" x2="40" y2="200"/><line class="axis" x1="40" y1="200" x2="550" y2="200"/>
+          <polyline fill="none" stroke="#E8791A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+            points="40,150 82,70 124,110 166,80 208,120 250,90 292,130 334,108 376,158 418,138 460,172 502,158 544,190"/>
+          <circle cx="544" cy="190" r="6" fill="#E8791A" stroke="#fff" stroke-width="2"/>
+          <!-- lower-high markers -->
+          <circle cx="82" cy="70" r="4" fill="#E05343"/><circle cx="166" cy="80" r="4" fill="#E05343"/><circle cx="250" cy="90" r="4" fill="#E05343"/>
+        </svg>
+      </div>
+      <div class="card"><h4>RSI Signal</h4>
+        <p><b>Bullish divergence:</b> price makes lower lows, RSI makes higher lows.</p>
+        <p style="margin-top:10px;color:var(--red);font-weight:700;">Selling futures at support = bad timing.</p></div>
+    </div>
+    <div class="callout" style="margin-top:18px;"><div class="ct">Timing Verdict</div>
+      <p>Asymmetric structures are the technically correct answer — protection with retained upside beats a short futures entry at support.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 8 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 9 VOLATILITY -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Volatility</div>
+    <div class="ktitle">Reading the Options Market</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:24px;">
+      <div class="card plain"><h4 style="color:var(--slate)">Implied vs. Realized Vol — KC (%, illustrative)</h4>
+        <svg viewBox="0 0 560 250" width="100%" height="250" font-family="Arial">
+          <g class="grid-l"><line x1="40" y1="30" x2="550" y2="30"/><line x1="40" y1="90" x2="550" y2="90"/><line x1="40" y1="150" x2="550" y2="150"/><line x1="40" y1="210" x2="550" y2="210"/></g>
+          <g class="lbl"><text x="12" y="34">48</text><text x="12" y="94">40</text><text x="12" y="154">32</text><text x="12" y="214">24</text></g>
+          <line class="axis" x1="40" y1="30" x2="40" y2="210"/><line class="axis" x1="40" y1="210" x2="550" y2="210"/>
+          <!-- median dashed -->
+          <line x1="40" y1="98" x2="550" y2="98" stroke="#C9CDD6" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <!-- realized -->
+          <polyline fill="none" stroke="#8A909C" stroke-width="2.4" stroke-linejoin="round" points="40,150 96,158 152,142 208,150 264,135 320,142 376,128 432,135 488,120 544,128"/>
+          <!-- implied -->
+          <polyline fill="none" stroke="#E8791A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="40,105 96,112 152,90 208,75 264,82 320,60 376,45 432,52 488,38 544,30"/>
+          <g font-size="12" fill="#3A3F4B"><rect x="70" y="230" width="16" height="6" rx="2" fill="#E8791A"/><text x="92" y="236">Implied</text>
+          <rect x="180" y="230" width="16" height="6" rx="2" fill="#8A909C"/><text x="202" y="236">Realized</text>
+          <rect x="300" y="230" width="16" height="6" rx="2" fill="#C9CDD6"/><text x="322" y="236">1Y median</text></g>
+        </svg>
+      </div>
+      <div class="card"><h4>When IV Is Rich</h4>
+        <ul style="list-style:none;"><li style="color:var(--red);">✗ Buying naked Puts → expensive</li>
+        <li style="color:var(--green);">✓ Selling optionality via Accumulator → attractive</li></ul>
+        <div style="margin-top:14px;background:var(--orange-l);color:var(--orange-d);font-weight:800;padding:12px;border-radius:10px;text-align:center;">⇒ BLEND — don't overpay</div></div>
+    </div>
+    <div class="callout" style="margin-top:18px;"><div class="ct">Strategic Implication</div>
+      <p>We <b>buy</b> protection on 50% (Put) and <b>sell</b> optionality on 50% (Accumulator). Net premium is materially lower than a plain Put on 100%.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 9 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 10 ALTERNATIVES -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Decision Framework</div>
+    <div class="ktitle">Alternatives Considered — and Why We Rejected Them</div><div class="kdiv"></div>
+    <table class="tb" style="margin-top:24px;">
+      <tr><th style="width:30%">Alternative</th><th>Rejected Because</th></tr>
+      <tr><td class="x">✗ Short Futures (100%)</td><td>Triggers margin calls on a rally. Fails the cash-flow constraint.</td></tr>
+      <tr><td class="x">✗ Plain Put (100%)</td><td>Overpays premium — implied vol is currently rich vs. 1Y median.</td></tr>
+      <tr><td class="x">✗ Knock-Out Put</td><td>Barrier kills protection precisely when the market moves adversely.</td></tr>
+      <tr><td class="x">✗ Accumulator only (no floor)</td><td>No downside protection — base case leaves the client naked.</td></tr>
+      <tr class="win"><td>✓ BLENDED HEDGE</td><td>✓ Cash-flow compatible &nbsp; ✓ Exploits vol &nbsp; ✓ Preserves El Niño upside</td></tr>
+    </table>
+    <div class="callout" style="margin-top:22px;"><div class="ct">Selection Logic</div>
+      <p>Every alternative was rejected for a reason tied to a specific client characteristic. This is not preference — it is <b>elimination by fit</b>.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 10 / 15</span></div>
+  </div>
+</section>
+
+<!-- SLIDE 11 RECOMMENDATION -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Recommendation</div>
+    <div class="ktitle">The Blended Hedge — Structure Overview</div><div class="kdiv"></div>
+    <div style="text-align:center;margin:16px 0;font-size:22px;font-weight:800;color:var(--orange);">50,000 BAGS — TOTAL VOLUME</div>
+    <div class="grid g2">
+      <div class="leg"><div class="lh">LEG A — 25,000 BAGS (50%)</div><div class="lb">
+        <div class="prod">Put Option (ICE Arabica / KC)</div>
+        <ul><li>Strike ~5% OTM (~152¢/lb)</li><li>Staggered expiries: Aug/26 · Nov/26 · Mar/27</li>
+        <li>Market falls → exercise</li><li>Market rises → abandon (premium only)</li></ul>
+        <div class="purpose">PURPOSE: Floor guarantee · zero margin risk</div></div></div>
+      <div class="leg"><div class="lh">LEG B — 25,000 BAGS (50%)</div><div class="lb">
+        <div class="prod">Weekly Sell Accumulator + Floor</div>
+        <ul><li>Base sell: forward (~160¢/lb)</li><li>Enhancement: +10% (~176¢)</li>
+        <li>Floor caps accumulation</li><li>Market rises → enhancement kicks in</li></ul>
+        <div class="purpose">PURPOSE: Capture upside · weekly discipline</div></div></div>
+    </div>
+    <div class="callout" style="margin-top:20px;"><div class="ct">How the Legs Interact</div>
+      <p>Leg A pays when the market <b>falls</b>. Leg B pays when the market <b>rises</b>. Together they cover both tails without capping either.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 11 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 12 PAYOFF -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Payoff Analysis</div>
+    <div class="ktitle">How the Structure Behaves — Three Scenarios</div><div class="kdiv"></div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:18px;">
+      <div class="card plain"><h4 style="color:var(--slate)">Realized vs. Market Price (¢/lb)</h4>
+        <svg viewBox="0 0 500 270" width="100%" height="270" font-family="Arial">
+          <g class="grid-l"><line x1="60" y1="20" x2="460" y2="20"/><line x1="60" y1="83" x2="460" y2="83"/><line x1="60" y1="146" x2="460" y2="146"/><line x1="60" y1="209" x2="460" y2="209"/></g>
+          <g class="lbl"><text x="30" y="24">240</text><text x="30" y="87">200</text><text x="30" y="150">160</text><text x="30" y="213">120</text></g>
+          <g class="lbl" text-anchor="middle"><text x="117" y="228">120</text><text x="231" y="228">160</text><text x="346" y="228">200</text><text x="458" y="228">240</text></g>
+          <text x="260" y="252" text-anchor="middle" class="lblb">Market price at expiry</text>
+          <line class="axis" x1="60" y1="20" x2="60" y2="209"/><line class="axis" x1="60" y1="209" x2="460" y2="209"/>
+          <!-- unhedged diagonal -->
+          <line x1="60" y1="240" x2="460" y2="20" stroke="#8A909C" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <!-- blended area -->
+          <polygon points="60,168 117,168 160,168 174,168 209,152 231,148 277,123 346,104 403,88 460,73 460,209 60,209" fill="#E8791A" opacity="0.08"/>
+          <!-- blended line -->
+          <polyline fill="none" stroke="#E8791A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"
+            points="60,168 117,168 160,168 174,168 209,152 231,148 277,123 346,104 403,88 460,73"/>
+          <!-- floor annotation -->
+          <text x="70" y="162" font-size="11" fill="#E8791A" font-weight="700">Floor ~146¢</text>
+          <g font-size="12" fill="#3A3F4B"><rect x="70" y="12" width="16" height="6" rx="2" fill="#E8791A"/><text x="92" y="18">Blended hedge</text>
+          <rect x="200" y="12" width="16" height="6" rx="2" fill="#8A909C"/><text x="222" y="18">Unhedged</text></g>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="scn"><div class="sh" style="background:#E05343;">BEARISH · 30%</div><div class="sb"><div class="path">Market ~135¢ (−15%)</div><div class="avg">Avg ~149¢</div><div class="dl" style="color:#1FA971;">vs. unhedged +14¢ ✓</div></div></div>
+        <div class="scn"><div class="sh" style="background:#8A909C;">BASE CASE · 50%</div><div class="sb"><div class="path">Market 152–168¢ (±5%)</div><div class="avg">Avg ~158¢</div><div class="dl" style="color:#8A909C;">vs. unhedged −1.5¢</div></div></div>
+        <div class="scn"><div class="sh" style="background:#1FA971;">BULLISH TAIL · 20%</div><div class="sb"><div class="path">Market ~200¢ (+25%)</div><div class="avg">Avg ~185¢</div><div class="dl" style="color:#1FA971;">no margin calls</div></div></div>
+      </div>
+    </div>
+    <div class="callout big" style="margin-top:16px;"><div class="ct">The Mathematical Point</div>
+      <p>Expected value: <b>Blended 160.7¢ vs. Unhedged 160.5¢</b> — almost identical mean. Std deviation: <b>~14¢ vs. ~24¢</b> — about 40% less outcome volatility.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 12 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 13 RISKS -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Risk Ownership</div>
+    <div class="ktitle">Named Risks — For Both Sides of the Trade</div><div class="kdiv"></div>
+    <div class="grid g2" style="margin-top:24px;">
+      <div class="card red"><h4>For the Client</h4><ul>
+        <li>Put premium = real cash outflow — <i>Mitigant: 50% notional, OTM strike</i></li>
+        <li>Accumulator drift in downtrend — <i>Mitigant: Floor caps accumulation</i></li>
+        <li>Basis risk (ICE vs. Cerrado) — <i>Mitigant: local basis lock available</i></li></ul></div>
+      <div class="card"><h4>For Hedgepoint</h4><ul>
+        <li>Book concentration (short-vol) — <i>Mitigant: dynamic delta/vega hedge</i></li>
+        <li>Counterparty / credit risk — <i>Mitigant: KYC, credit line, guarantees</i></li>
+        <li>Reputational (structured product) — <i>Mitigant: full suitability docs</i></li></ul></div>
+    </div>
+    <div class="callout" style="margin-top:22px;"><div class="ct">Principle</div>
+      <p>Risks named upfront beat risks discovered under fire. Consultative Sales owns the downside, not just the upside.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 13 / 15</span></div>
+  </div>
+</section>
+
+<!-- SLIDE 14 WHY NOW -->
+<section class="slide">
+  <div class="tbar"></div>
+  <div class="pad">
+    <div class="klabel">Execution Timing</div>
+    <div class="ktitle">Why This Structure, Why This Week</div><div class="kdiv"></div>
+    <div class="grid g3" style="margin-top:24px;">
+      <div class="card"><h4>1 · Technical</h4><p>Price near multi-year support.</p><p style="color:var(--orange-d);font-weight:700;">→ Bad time to lock a forward.</p></div>
+      <div class="card"><h4>2 · Volatility</h4><p>IV elevated but not extreme.</p><p style="color:var(--orange-d);font-weight:700;">→ Accumulator attractively priced.</p></div>
+      <div class="card"><h4>3 · Fundamental</h4><p>El Niño window (Q3'26) = delivery cycle.</p><p style="color:var(--orange-d);font-weight:700;">→ Timing is not coincidental.</p></div>
+    </div>
+    <div class="callout big" style="margin-top:26px;"><div class="ct">Invalidation Trigger</div>
+      <p><b>IF</b> implied vol collapses &gt; 20% before execution, <b>THEN</b> rebalance toward more Put, less Accumulator (e.g. 70/30).</p>
+      <p style="color:var(--orange-g);margin-top:8px;">We do not abandon the thesis. We recalibrate the allocation.</p></div>
+    <div class="foot"><span class="logo">Hedgepoint<span class="ar">»</span></span><span>Business Case &nbsp;·&nbsp; 14 / 15</span></div>
+  </div>
+</section>
+
+
+<!-- SLIDE 15 CLOSING -->
+<section class="slide close">
+  <div class="pad">
+    <div class="logo">Hedgepoint <span style="opacity:.9">GLOBAL MARKETS</span></div>
+    <div style="margin-top:26px;"><div style="width:90px;height:6px;background:#16181D;border-radius:4px;margin-bottom:16px;"></div>
+      <div style="font-size:46px;font-weight:800;color:#fff;">The Ask</div></div>
+    <div class="panel" style="margin-top:22px;">
+      <h3>Recommendation</h3><p>Approve the Blended Hedge on 50,000 bags of Arabica coffee.</p>
+      <h3>Expected Outcome</h3>
+      <p>✓ Downside floor guaranteed on ~50% of crop &nbsp; ✓ Full physical upside retained on the other ~50% &nbsp; ✓ Zero margin calls</p>
+      <h3>Next Steps</h3>
+      <p>1. Indicative pricing &nbsp; 2. Suitability docs &nbsp; 3. Staggered execution (2–3 wks) &nbsp; 4. Weekly monitoring</p>
+    </div>
+    <div class="quote">“The best hedge is not the cheapest one — it is the one<br>the client can actually live with, in every scenario.”</div>
+    <div style="text-align:center;margin-top:18px;color:#fff;font-size:26px;font-weight:800;">THANK YOU <span style="color:#FFF4E9;font-weight:500;font-size:18px;">· Questions?</span></div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+<div id="hint" style="position:fixed;bottom:12px;right:16px;background:#16181D;color:#fff;font:600 12px system-ui;padding:8px 14px;border-radius:20px;opacity:.85;">◀ ▶ navigate · press F for fullscreen · Ctrl+P → PDF</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides[i].scrollIntoView({behavior:'smooth',block:'center'});}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(i+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(i-1);}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+});
+</script>
+</body>
+</html>
